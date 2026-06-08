@@ -1,3 +1,5 @@
+const axios = require("axios");
+
 require("dotenv").config();
 
 const { App } = require("@slack/bolt");
@@ -19,3 +21,26 @@ app.command("/dsb-hello-hi32", async ({ command, ack, respond }) => {
   await app.start();
   console.log("bot is running yay!");
 })();
+
+app.command("/dsb-help96", async ({ ack, respond }) => {
+  await ack();
+  await respond({
+    text: `Available Commands:
+/dsb-ping34 - Check bot latency
+//i will try to fix this in the future but for now just use /dsb-hello-hi32 instead, it does the same thing but it works :D (i dont know how to code lol)
+/dsb-catfact62 - Get a cat fact
+/dsb-hello-hi32 - Say hello and check latency`
+  });
+});
+
+app.command("/dsb-catfact62", async ({ ack, respond }) => {
+  await ack();
+
+  try {
+    const response = await axios.get("https://catfact.ninja/fact");
+    await respond({ text: `Cat Fact:\n${response.data.fact}` });
+  } catch (err) {
+    await respond({ text: "Failed to fetch a cat fact." });
+  }
+});
+
